@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>面吧 - AI面试训练平台 UI原型预览</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4F46E5',
+            'primary-light': '#EEF2FF',
+            'primary-dark': '#3730A3',
+            'primary-50': '#EEF2FF',
+            success: '#10B981',
+            'success-light': '#D1FAE5',
+            warning: '#F59E0B',
+            'warning-light': '#FEF3C7',
+            error: '#EF4444',
+            'error-light': '#FEE2E2',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Inter', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: #F3F4F6; }
+    .page { display: none; }
+    .page.active { display: flex; }
+    .tab-btn { transition: all 0.15s ease; }
+    .tab-btn.active { background: #4F46E5; color: white; box-shadow: 0 2px 8px rgba(79,70,229,0.3); }
+    .sidebar-item { transition: all 0.15s ease; }
+    .sidebar-item.active { background: rgba(79,70,229,0.15); color: #4F46E5; }
+    .sidebar-item:hover { background: rgba(255,255,255,0.05); }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+    .progress-ring { transition: stroke-dashoffset 0.5s ease; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 3px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- ========== 全局顶部导航 ========== -->
+  <div class="fixed top-0 left-0 right-0 bg-white shadow-sm z-50 px-6 py-3">
+    <div class="max-w-[1600px] mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-sm">面</div>
+        <span class="font-bold text-gray-900 text-lg">面吧 UI原型</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-xs text-gray-400 mr-2">学生端</span>
+        <button onclick="showPage('s-home')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-100 text-gray-600" data-page="s-home">首页</button>
+        <button onclick="showPage('s-interview')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-100 text-gray-600" data-page="s-interview">AI面试</button>
+        <button onclick="showPage('s-intern')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-100 text-gray-600" data-page="s-intern">虚拟实习</button>
+        <button onclick="showPage('s-resume')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-100 text-gray-600" data-page="s-resume">简历优化</button>
+        <button onclick="showPage('s-report')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-100 text-gray-600" data-page="s-report">成长报告</button>
+        <div class="w-px h-5 bg-gray-300 mx-2"></div>
+        <span class="text-xs text-gray-400 mr-2">企业端</span>
+        <button onclick="showPage('e-home')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-100 text-gray-600" data-page="e-home">后台首页</button>
+        <button onclick="showPage('e-question')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-100 text-gray-600" data-page="e-question">题库配置</button>
+        <button onclick="showPage('e-candidate')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-100 text-gray-600" data-page="e-candidate">候选人列表</button>
+        <button onclick="showPage('e-detail')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-100 text-gray-600" data-page="e-detail">面试报告</button>
+        <button onclick="showPage('e-stats')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-100 text-gray-600" data-page="e-stats">数据统计</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pt-16 min-h-screen">
+
+    <!-- ============================================ -->
+    <!-- 学生端 - 首页 -->
+    <!-- ============================================ -->
+    <div id="s-home" class="page active flex-col items-center min-h-screen bg-gray-50">
+      <div class="w-full max-w-[1200px] mx-auto px-6 py-8">
+        <!-- 顶部欢迎 -->
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-primary-light rounded-full flex items-center justify-center text-primary font-bold text-lg">李</div>
+            <div>
+              <h1 class="text-xl font-bold text-gray-900">你好，李明 👋</h1>
+              <p class="text-sm text-gray-500">今天已完成 3 次模拟面试，继续加油！</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="relative">
+              <span class="text-2xl cursor-pointer">🔔</span>
+              <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-white text-[10px] flex items-center justify-center">3</span>
+            </div>
+            <span class="text-2xl cursor-pointer">⚙️</span>
+          </div>
+        </div>
+
+        <!-- 今日目标卡片 -->
+        <div class="bg-gradient-to-br from-primary to-purple-600 rounded-2xl p-6 text-white mb-6 card-hover cursor-pointer">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-xl">🎯</span>
+            <span class="font-semibold text-base">今日目标：完成2次AI模拟面试</span>
+          </div>
+          <div class="w-full h-2 bg-white/20 rounded-full mb-2">
+            <div class="h-2 bg-white rounded-full" style="width: 50%"></div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-white/80">进度：1/2</span>
+            <button class="px-4 py-1.5 border border-white/50 rounded-full text-sm hover:bg-white/10 transition">继续训练 →</button>
+          </div>
+        </div>
+
+        <!-- 核心功能入口 -->
+        <div class="grid grid-cols-4 gap-4 mb-6">
+          <div class="bg-white rounded-2xl p-5 shadow-sm card-hover cursor-pointer border border-transparent hover:border-primary/20">
+            <div class="w-12 h-12 bg-primary-light rounded-xl flex items-center justify-center text-2xl mb-3">🎤</div>
+            <h3 class="font-semibold text-gray-900 mb-1">AI模拟面试</h3>
+            <p class="text-xs text-gray-500">已完成 12 次</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm card-hover cursor-pointer border border-transparent hover:border-success/20">
+            <div class="w-12 h-12 bg-success-light rounded-xl flex items-center justify-center text-2xl mb-3">📄</div>
+            <h3 class="font-semibold text-gray-900 mb-1">简历优化</h3>
+            <p class="text-xs text-gray-500">优化度 85%</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm card-hover cursor-pointer border border-transparent hover:border-warning/20">
+            <div class="w-12 h-12 bg-warning-light rounded-xl flex items-center justify-center text-2xl mb-3">💼</div>
+            <h3 class="font-semibold text-gray-900 mb-1">虚拟实习</h3>
+            <p class="text-xs text-gray-500">进行中 1 个</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm card-hover cursor-pointer border border-transparent hover:border-pink-300/30">
+            <div class="w-12 h-12 bg-pink-50 rounded-xl flex items-center justify-center text-2xl mb-3">📊</div>
+            <h3 class="font-semibold text-gray-900 mb-1">成长报告</h3>
+            <p class="text-xs text-gray-500">本周 ↑15%</p>
+          </div>
+        </div>
+
+        <!-- 热门岗位 + 最近练习 -->
+        <div class="grid grid-cols-3 gap-6">
+          <div class="col-span-2">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-bold text-gray-900">🔥 热门岗位推荐</h2>
+              <a class="text-xs text-primary font-medium cursor-pointer hover:underline">查看更多 →</a>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="bg-white rounded-xl p-4 shadow-sm card-hover cursor-pointer">
+                <p class="font-semibold text-gray-900 text-sm">产品经理</p>
+                <p class="text-xs text-gray-500 mt-1">328 题</p>
+                <div class="flex gap-1 mt-2"><span class="text-[10px] bg-primary-light text-primary px-2 py-0.5 rounded-full">热门</span></div>
+              </div>
+              <div class="bg-white rounded-xl p-4 shadow-sm card-hover cursor-pointer">
+                <p class="font-semibold text-gray-900 text-sm">Java开发</p>
+                <p class="text-xs text-gray-500 mt-1">456 题</p>
+                <div class="flex gap-1 mt-2"><span class="text-[10px] bg-success-light text-success px-2 py-0.5 rounded-full">高薪</span></div>
+              </div>
+              <div class="bg-white rounded-xl p-4 shadow-sm card-hover cursor-pointer">
+                <p class="font-semibold text-gray-900 text-sm">运营专员</p>
+                <p class="text-xs text-gray-500 mt-1">289 题</p>
+                <div class="flex gap-1 mt-2"><span class="text-[10px] bg-warning-light text-warning px-2 py-0.5 rounded-full">入门友好</span></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-bold text-gray-900">📌 最近练习</h2>
+              <a class="text-xs text-primary font-medium cursor-pointer hover:underline">全部</a>
+            </div>
+            <div class="space-y-2">
+              <div class="bg-white rounded-xl p-3 shadow-sm flex items-center gap-3">
+                <div class="w-9 h-9 bg-primary-light rounded-lg flex items-center justify-center text-lg">🎤</div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-medium text-gray-900 truncate">产品经理 - 行为面试</p>
+                  <p class="text-xs text-gray-500">得分 85 · 2小时前</p>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl p-3 shadow-sm flex items-center gap-3">
+                <div class="w-9 h-9 bg-warning-light rounded-lg flex items-center justify-center text-lg">💻</div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-medium text-gray-900 truncate">Java开发 - 技术面试</p>
+                  <p class="text-xs text-gray-500">得分 72 · 昨天</p>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl p-3 shadow-sm flex items-center gap-3">
+                <div class="w-9 h-9 bg-success-light rounded-lg flex items-center justify-center text-lg">📄</div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-medium text-gray-900 truncate">简历优化 - 产品岗</p>
+                  <p class="text-xs text-gray-500">匹配度 90% · 3天前</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- 学生端 - AI面试模拟 -->
+    <!-- ============================================ -->
+    <div id="s-interview" class="page flex-col items-center min-h-screen bg-gray-50">
+      <div class="w-full max-w-[1200px] mx-auto px-6 py-8">
+        <!-- 面试模式选择 -->
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h1 class="text-xl font-bold text-gray-900">AI模拟面试</h1>
+            <p class="text-sm text-gray-500 mt-1">选择面试模式，开始你的训练之旅</p>
+          </div>
+          <button class="text-sm text-primary font-medium hover:underline cursor-pointer">历史记录 →</button>
+        </div>
+
+        <!-- 面试模式Tab -->
+        <div class="flex gap-1 bg-gray-200 rounded-xl p-1 w-fit mb-6">
+          <button class="px-5 py-2 rounded-lg text-sm font-medium bg-primary text-white">视频面试</button>
+          <button class="px-5 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900">语音面试</button>
+          <button class="px-5 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900">文字面试</button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6">
+          <!-- 左侧：面试设置 -->
+          <div class="col-span-2 space-y-5">
+            <!-- 岗位选择 -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm">
+              <h3 class="font-semibold text-gray-900 mb-3">目标岗位</h3>
+              <div class="flex items-center gap-3">
+                <div class="flex-1 h-11 bg-gray-50 rounded-xl px-4 flex items-center justify-between border border-gray-200">
+                  <span class="text-sm text-gray-900">产品经理</span>
+                  <span class="text-gray-400">▼</span>
+                </div>
+                <button class="h-11 px-4 bg-gray-50 rounded-xl text-sm text-gray-600 border border-gray-200 hover:border-primary transition">上传岗位描述</button>
+              </div>
+            </div>
+
+            <!-- 面试类型 -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm">
+              <h3 class="font-semibold text-gray-900 mb-3">面试类型</h3>
+              <div class="grid grid-cols-3 gap-3">
+                <div class="border-2 border-primary rounded-xl p-4 cursor-pointer bg-primary-light/30">
+                  <div class="text-2xl mb-2">📋</div>
+                  <p class="font-medium text-sm text-gray-900">行为面试</p>
+                  <p class="text-xs text-gray-500 mt-1">BEI法则，考察软实力</p>
+                  <span class="inline-block mt-2 text-[10px] bg-success-light text-success px-2 py-0.5 rounded-full">✓ 推荐</span>
+                </div>
+                <div class="border-2 border-gray-200 rounded-xl p-4 cursor-pointer hover:border-primary/30 transition">
+                  <div class="text-2xl mb-2">💻</div>
+                  <p class="font-medium text-sm text-gray-900">技术面试</p>
+                  <p class="text-xs text-gray-500 mt-1">专业能力，岗位相关</p>
+                </div>
+                <div class="border-2 border-gray-200 rounded-xl p-4 cursor-pointer hover:border-primary/30 transition">
+                  <div class="text-2xl mb-2">😰</div>
+                  <p class="font-medium text-sm text-gray-900">压力面试</p>
+                  <p class="text-xs text-gray-500 mt-1">抗压测试，高压场景</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 题目数量 -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm">
+              <h3 class="font-semibold text-gray-900 mb-3">题目数量</h3>
+              <div class="flex gap-2">
+                <button class="flex-1 h-10 rounded-lg text-sm bg-gray-100 text-gray-600 hover:bg-primary-light hover:text-primary transition">5题</button>
+                <button class="flex-1 h-10 rounded-lg text-sm bg-primary text-white font-medium">10题</button>
+                <button class="flex-1 h-10 rounded-lg text-sm bg-gray-100 text-gray-600 hover:bg-primary-light hover:text-primary transition">15题</button>
+                <button class="flex-1 h-10 rounded-lg text-sm bg-gray-100 text-gray-600 hover:bg-primary-light hover:text-primary transition">自定义</button>
+              </div>
+              <p class="text-xs text-gray-400 mt-2">预计时长：约 20 分钟</p>
+            </div>
+
+            <!-- 开始按钮 -->
+            <button class="w-full h-14 bg-gradient-to-r from-primary to-purple-600 text-white rounded-2xl font-semibold text-base shadow-lg shadow-primary/20 hover:shadow-primary/40 transition">
+              🎤 开始AI模拟面试
+            </button>
+          </div>
+
+          <!-- 右侧：最近训练 -->
+          <div>
+            <div class="bg-white rounded-2xl p-5 shadow-sm">
+              <h3 class="font-semibold text-gray-900 mb-4">📌 最近训练</h3>
+              <div class="space-y-3">
+                <div class="flex items-center justify-between py-2 border-b border-gray-100">
+                  <div>
+                    <p class="text-sm font-medium text-gray-900">行为面试</p>
+                    <p class="text-xs text-gray-500">4月23日 · 85分</p>
+                  </div>
+                  <button class="text-xs text-primary hover:underline">查看</button>
+                </div>
+                <div class="flex items-center justify-between py-2 border-b border-gray-100">
+                  <div>
+                    <p class="text-sm font-medium text-gray-900">技术面试</p>
+                    <p class="text-xs text-gray-500">4月22日 · 72分</p>
+                  </div>
+                  <button class="text-xs text-primary hover:underline">查看</button>
+                </div>
+                <div class="flex items-center justify-between py-2 border-b border-gray-100">
+                  <div>
+                    <p class="text-sm font-medium text-gray-900">压力面试</p>
+                    <p class="text-xs text-gray-500">4月20日 · 68分</p>
+                  </div>
+                  <button class="text-xs text-primary hover:underline">查看</button>
+                </div>
+                <div class="flex items-center justify-between py-2">
+                  <div>
+                    <p class="text-sm font-medium text-gray-900">行为面试</p>
+                    <p class="text-xs text-gray-500">4月19日 · 90分</p>
+                  </div>
+                  <button class="text-xs text-primary hover:underline">查看</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 面试进行中预览 -->
+        <div class="mt-8 bg-white rounded-2xl p-6 shadow-sm">
+          <h3 class="font-semibold text-gray-900 mb-4">💡 面试进行中 - 状态预览</h3>
+          <div class="bg-gray-900 rounded-xl p-6 text-white">
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-sm">面试进度：3/10</span>
+              <span class="text-sm text-red-400 cursor-pointer">结束面试</span>
+            </div>
+            <div class="h-2 bg-gray-700 rounded-full mb-6">
+              <div class="h-2 bg-indigo-400 rounded-full" style="width:30%"></div>
+            </div>
+            <div class="flex gap-6">
+              <div class="flex flex-col items-center gap-2 w-20">
+                <div class="w-16 h-16 bg-indigo-900 rounded-full flex items-center justify-center text-3xl">🤖</div>
+                <span class="text-xs text-gray-400">AI面试官</span>
+              </div>
+              <div class="flex-1">
+                <div class="bg-gray-800 rounded-2xl p-4 mb-4">
+                  <p class="text-sm text-gray-300 mb-1">问题</p>
+                  <p class="text-base">请描述一次你在团队中遇到冲突的经历，你是如何处理的？结果如何？</p>
+                  <p class="text-xs text-indigo-400 mt-2">💡 这是一道行为面试题，请使用STAR法则回答</p>
+                </div>
+                <div class="flex items-center gap-4">
+                  <div class="flex-1 h-16 bg-gray-800 rounded-xl border border-gray-700"></div>
+                  <button class="w-14 h-14 bg-red-500 rounded-full flex items-center justify-center text-2xl hover:bg-red-600 transition shadow-lg shadow-red-500/30">🎤</button>
+                </div>
+                <p class="text-xs text-gray-500 mt-2">已录制：00:32 / 03:00</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 面试报告预览 -->
+        <div class="mt-6 bg-white rounded-2xl p-6 shadow-sm">
+          <h3 class="font-semibold text-gray-900 mb-4">🎉 面试报告 - 状态预览</h3>
+          <div class="grid grid-cols-4 gap-6">
+            <div class="text-center">
+              <svg class="w-32 h-32 mx-auto" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#E5E7EB" stroke-width="8"/>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#4F46E5" stroke-width="8" stroke-dasharray="245 314" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+              </svg>
+              <p class="text-3xl font-bold text-gray-900 -mt-20">78</p>
+              <p class="text-sm text-gray-500 mt-10">综合得分</p>
+              <p class="text-xs text-gray-400">超过了 65% 的练习者</p>
+            </div>
+            <div class="col-span-3 space-y-3">
+              <div>
+                <div class="flex justify-between text-sm mb-1"><span class="text-gray-700">表达清晰度</span><span class="font-semibold text-primary">80</span></div>
+                <div class="h-2 bg-gray-200 rounded-full"><div class="h-2 bg-primary rounded-full" style="width:80%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1"><span class="text-gray-700">逻辑结构</span><span class="font-semibold text-primary">75</span></div>
+                <div class="h-2 bg-gray-200 rounded-full"><div class="h-2 bg-primary rounded-full" style="width:75%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1"><span class="text-gray-700">内容深度</span><span class="font-semibold text-warning">70</span></div>
+                <div class="h-2 bg-gray-200 rounded-full"><div class="h-2 bg-warning rounded-full" style="width:70%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1"><span class="text-gray-700">情绪稳定</span><span class="font-semibold text-success">85</span></div>
+                <div class="h-2 bg-gray-200 rounded-full"><div class="h-2 bg-success rounded-full" style="width:85%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1"><span class="text-gray-700">专业匹配</span><span class="font-semibold text-warning">72</span></div>
+                <div class="h-2 bg-gray-200 rounded-full"><div class="h-2 bg-warning rounded-full" style="width:72%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- 学生端 - 虚拟实习 -->
+    <!-- ============================================ -->
+    <div id="s-intern" class="page flex-col items-center min-h-screen bg-gray-50">
+      <div class="w-full max-w-[1200px] mx-auto px-6 py-8">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h1 class="text-xl font-bold text-gray-900">虚拟实习</h1>
+            <p class="text-sm text-gray-500 mt-1">参与真实项目，获得实习认证</p>
+          </div>
+          <button class="text-sm text-primary font-medium hover:underline cursor-pointer">我的证书 →</button>
+        </div>
+
+        <!-- 进行中的实习 -->
+        <div class="bg-primary-light rounded-2xl p-6 mb-6 flex items-center gap-6">
+          <div class="text-4xl">💼</div>
+          <div class="flex-1">
+            <h3 class="font-semibold text-gray-900">产品经理助理实习</h3>
+            <div class="flex items-center gap-4 mt-2">
+              <div class="flex-1 h-2 bg-primary/20 rounded-full"><div class="h-2 bg-primary rounded-full" style="width:60%"></div></div>
+              <span class="text-sm font-medium text-primary">60%</span>
+            </div>
+            <p class="text-xs text-gray-500 mt-1">截止日期：2026年5月15日</p>
+          </div>
+          <button class="px-5 py-2 bg-primary text-white rounded-xl text-sm font-medium hover:bg-primary-dark transition">继续实习 →</button>
+        </div>
+
+        <!-- 实习项目列表 -->
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-bold text-gray-900">🔥 热门实习项目</h2>
+          <button class="text-sm text-gray-500 flex items-center gap-1 hover:text-gray-700">筛选 ▼</button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl p-5 shadow-sm card-hover cursor-pointer">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center text-xl">🛒</div>
+              <div>
+                <h3 class="font-semibold text-gray-900 text-sm">电商运营实习生</h3>
+                <p class="text-xs text-gray-500">某知名电商平台 · 4周</p>
+              </div>
+            </div>
+            <div class="flex gap-1 mb-3">
+              <span class="text-[10px] bg-primary-light text-primary px-2 py-0.5 rounded-full">数据分析</span>
+              <span class="text-[10px] bg-primary-light text-primary px-2 py-0.5 rounded-full">活动策划</span>
+              <span class="text-[10px] bg-success-light text-success px-2 py-0.5 rounded-full">可认证</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-gray-500">⭐ 4.8 · 1,234人完成</span>
+              <button class="text-xs text-primary font-medium hover:underline">查看详情</button>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm card-hover cursor-pointer">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-xl">📈</div>
+              <div>
+                <h3 class="font-semibold text-gray-900 text-sm">数据分析师实习生</h3>
+                <p class="text-xs text-gray-500">某金融科技公司 · 6周</p>
+              </div>
+            </div>
+            <div class="flex gap-1 mb-3">
+              <span class="text-[10px] bg-primary-light text-primary px-2 py-0.5 rounded-full">SQL</span>
+              <span class="text-[10px] bg-primary-light text-primary px-2 py-0.5 rounded-full">Excel</span>
+              <span class="text-[10px] bg-primary-light text-primary px-2 py-0.5 rounded-full">可视化</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-gray-500">⭐ 4.9 · 856人完成</span>
+              <button class="text-xs text-primary font-medium hover:underline">查看详情</button>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm card-hover cursor-pointer">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 bg-pink-100 rounded-lg flex items-center justify-center text-xl">🎨</div>
+              <div>
+                <h3 class="font-semibold text-gray-900 text-sm">UI设计实习生</h3>
+                <p class="text-xs text-gray-500">某互联网公司 · 4周</p>
+              </div>
+            </div>
+            <div class="flex gap-1 mb-3">
+              <span class="text-[10px] bg-primary-light text-primary px-2 py-0.5 rounded-full">Figma</span>
+              <span class="text-[10px] bg-primary-light text-primary px-2 py-0.5 rounded-full">设计思维</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-gray-500">⭐ 4.7 · 672人完成</span>
+              <button class="text-xs text-primary font-medium hover:underline">查看详情</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 实习详情预览 -->
+        <div class="mt-8 bg-white rounded-2xl p-6 shadow-sm">
+          <h3 class="font-semibold text-gray-900 mb-4">📋 实习详情 - 任务列表预览</h3>
+          <div class="space-y-4">
+            <div>
+              <p class="font-medium text-gray-900 text-sm mb-2">Week 1: 需求分析入门</p>
+              <div class="space-y-1 ml-4">
+                <div class="flex items-center gap-2 text-sm"><span class="text-success">✅</span><span class="text-gray-600">任务1：学习需求文档规范</span></div>
+                <div class="flex items-center gap-2 text-sm"><span class="text-success">✅</span><span class="text-gray-600">任务2：分析一个真实产品需求案例</span></div>
+                <div class="flex items-center gap-2 text-sm"><span class="text-gray-400">⬜</span><span class="text-gray-600">任务3：撰写一份需求文档</span></div>
+              </div>
+            </div>
+            <div>
+              <p class="font-medium text-gray-900 text-sm mb-2">Week 2: 原型设计</p>
+              <div class="space-y-1 ml-4">
+                <div class="flex items-center gap-2 text-sm"><span class="text-gray-400">⬜</span><span class="text-gray-400">任务4：学习Axure基础操作</span></div>
+                <div class="flex items-center gap-2 text-sm"><span class="text-gray-400">⬜</span><span class="text-gray-400">任务5：完成一个简单原型</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- 学生端 - 简历优化 -->
+    <!-- ============================================ -->
+    <div id="s-resume" class="page flex-col items-center min-h-screen bg-gray-50">
+      <div class="w-full max-w-[1200px] mx-auto px-6 py-8">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h1 class="text-xl font-bold text-gray-900">简历优化</h1>
+            <p class="text-sm text-gray-500 mt-1">上传简历，AI智能优化匹配目标岗位</p>
+          </div>
+          <button class="text-sm text-primary font-medium hover:underline cursor-pointer">优化历史 →</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6">
+          <!-- 左侧：上传区 -->
+          <div>
+            <!-- 拖拽上传区 -->
+            <div class="border-2 border-dashed border-primary/40 rounded-2xl p-10 text-center bg-primary-light/20 mb-5 cursor-pointer hover:border-primary hover:bg-primary-light/40 transition">
+              <div class="text-5xl mb-3">📄</div>
+              <p class="font-semibold text-gray-900 mb-1">拖拽上传简历文件</p>
+              <p class="text-sm text-gray-500 mb-2">或点击选择文件</p>
+              <p class="text-xs text-gray-400">支持 PDF、Word、图片格式</p>
+            </div>
+
+            <!-- 目标岗位 -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm mb-5">
+              <h3 class="font-semibold text-gray-900 mb-3">目标岗位</h3>
+              <div class="flex gap-3">
+                <div class="flex-1 h-11 bg-gray-50 rounded-xl px-4 flex items-center border border-gray-200">
+                  <span class="text-sm text-gray-900">产品经理</span>
+                </div>
+                <button class="h-11 px-4 bg-primary-light text-primary rounded-xl text-sm font-medium hover:bg-primary hover:text-white transition">上传JD</button>
+              </div>
+            </div>
+
+            <!-- 优化选项 -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm mb-5">
+              <h3 class="font-semibold text-gray-900 mb-3">选择优化方向</h3>
+              <div class="space-y-3">
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input type="checkbox" checked class="mt-0.5 accent-primary">
+                  <div><p class="text-sm font-medium text-gray-900">内容润色</p><p class="text-xs text-gray-500">提升表达专业度</p></div>
+                </label>
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input type="checkbox" checked class="mt-0.5 accent-primary">
+                  <div><p class="text-sm font-medium text-gray-900">经历包装</p><p class="text-xs text-gray-500">突出成果与价值</p></div>
+                </label>
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input type="checkbox" checked class="mt-0.5 accent-primary">
+                  <div><p class="text-sm font-medium text-gray-900">岗位匹配</p><p class="text-xs text-gray-500">针对JD优化关键词</p></div>
+                </label>
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input type="checkbox" class="mt-0.5 accent-primary">
+                  <div><p class="text-sm font-medium text-gray-900">格式规范</p><p class="text-xs text-gray-500">统一排版样式</p></div>
+                </label>
+              </div>
+            </div>
+
+            <button class="w-full h-12 bg-primary text-white rounded-xl font-semibold hover:bg-primary-dark transition">开始AI优化 →</button>
+          </div>
+
+          <!-- 右侧：优化结果预览 -->
+          <div>
+            <div class="bg-white rounded-2xl p-5 shadow-sm mb-5">
+              <div class="text-center mb-4">
+                <p class="text-3xl font-bold text-primary">85%</p>
+                <p class="text-sm text-gray-500 mt-1">简历匹配度</p>
+                <div class="w-48 h-2 bg-gray-200 rounded-full mx-auto mt-2"><div class="h-2 bg-primary rounded-full" style="width:85%"></div></div>
+                <p class="text-xs text-success mt-1">相比优化前提升 23%</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 shadow-sm mb-5">
+              <h3 class="font-semibold text-gray-900 mb-3">对比视图</h3>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <p class="text-xs text-gray-500 mb-2 font-medium">原始简历</p>
+                  <div class="space-y-2">
+                    <div class="h-3 bg-gray-200 rounded w-full"></div>
+                    <div class="h-3 bg-gray-200 rounded w-4/5"></div>
+                    <div class="h-3 bg-red-100 rounded w-3/5"></div>
+                    <div class="h-3 bg-gray-200 rounded w-full"></div>
+                    <div class="h-3 bg-red-100 rounded w-2/3"></div>
+                  </div>
+                </div>
+                <div class="bg-primary-light/30 rounded-xl p-4">
+                  <p class="text-xs text-primary mb-2 font-medium">优化后简历</p>
+                  <div class="space-y-2">
+                    <div class="h-3 bg-primary/20 rounded w-full"></div>
+                    <div class="h-3 bg-primary/20 rounded w-4/5"></div>
+                    <div class="h-3 bg-success/30 rounded w-3/5"></div>
+                    <div class="h-3 bg-primary/20 rounded w-full"></div>
+                    <div class="h-3 bg-success/30 rounded w-2/3"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 shadow-sm">
+              <h3 class="font-semibold text-gray-900 mb-3">💡 AI优化建议</h3>
+              <div class="space-y-2">
+                <div class="flex gap-2 text-sm"><span class="text-primary font-bold">1.</span><span class="text-gray-700">增加了量化成果描述，突出业务价值</span></div>
+                <div class="flex gap-2 text-sm"><span class="text-primary font-bold">2.</span><span class="text-gray-700">补充了与产品经理岗位相关的关键词</span></div>
+                <div class="flex gap-2 text-sm"><span class="text-primary font-bold">3.</span><span class="text-gray-700">优化了项目经历的STAR结构</span></div>
+                <div class="flex gap-2 text-sm"><span class="text-primary font-bold">4.</span><span class="text-gray-700">调整了技能标签顺序，匹配JD要求</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- 学生端 - 成长报告 -->
+    <!-- ============================================ -->
+    <div id="s-report" class="page flex-col items-center min-h-screen bg-gray-50">
+      <div class="w-full max-w-[1200px] mx-auto px-6 py-8">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h1 class="text-xl font-bold text-gray-900">我的成长报告</h1>
+            <p class="text-sm text-gray-500 mt-1">追踪学习数据，发现提升空间</p>
+          </div>
+          <button class="px-4 py-2 bg-primary text-white rounded-xl text-sm font-medium hover:bg-primary-dark transition">分享报告</button>
+        </div>
+
+        <!-- 总览数据 -->
+        <div class="grid grid-cols-3 gap-4 mb-6">
+          <div class="bg-white rounded-2xl p-5 shadow-sm text-center">
+            <p class="text-3xl font-bold text-gray-900">42</p>
+            <p class="text-sm text-gray-500 mt-1">累计训练次数</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm text-center">
+            <p class="text-3xl font-bold text-primary">78.5</p>
+            <p class="text-sm text-gray-500 mt-1">平均得分</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm text-center">
+            <p class="text-3xl font-bold text-success">65%</p>
+            <p class="text-sm text-gray-500 mt-1">超越比例</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6">
+          <!-- 能力雷达图 -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm">
+            <h3 class="font-semibold text-gray-900 mb-4">能力雷达图</h3>
+            <div class="flex justify-center">
+              <svg viewBox="0 0 200 200" class="w-64 h-64">
+                <!-- 背景五边形 -->
+                <polygon points="100,20 176,64 152,148 48,148 24,64" fill="none" stroke="#E5E7EB" stroke-width="1"/>
+                <polygon points="100,44 156,78 138,132 62,132 44,78" fill="none" stroke="#E5E7EB" stroke-width="1"/>
+                <polygon points="100,68 136,92 124,116 76,116 64,92" fill="none" stroke="#E5E7EB" stroke-width="1"/>
+                <!-- 数据区域 -->
+                <polygon points="100,32 170,72 134,140 56,134 36,70" fill="rgba(79,70,229,0.15)" stroke="#4F46E5" stroke-width="2"/>
+                <!-- 数据点 -->
+                <circle cx="100" cy="32" r="4" fill="#4F46E5"/>
+                <circle cx="170" cy="72" r="4" fill="#4F46E5"/>
+                <circle cx="134" cy="140" r="4" fill="#4F46E5"/>
+                <circle cx="56" cy="134" r="4" fill="#4F46E5"/>
+                <circle cx="36" cy="70" r="4" fill="#4F46E5"/>
+                <!-- 标签 -->
+                <text x="100" y="12" text-anchor="middle" fill="#374151" font-size="11">表达 85</text>
+                <text x="188" y="64" text-anchor="start" fill="#374151" font-size="11">专业 72</text>
+                <text x="150" y="164" text-anchor="middle" fill="#374151" font-size="11">逻辑 80</text>
+                <text x="50" y="164" text-anchor="middle" fill="#374151" font-size="11">抗压 75</text>
+                <text x="12" y="64" text-anchor="start" fill="#374151" font-size="11">情绪 82</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 成长趋势图 -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm">
+            <h3 class="font-semibold text-gray-900 mb-4">📈 得分趋势（近30天）</h3>
+            <svg viewBox="0 0 400 200" class="w-full h-40">
+              <!-- 网格线 -->
+              <line x1="40" y1="20" x2="380" y2="20" stroke="#F3F4F6" stroke-width="1"/>
+              <line x1="40" y1="60" x2="380" y2="60" stroke="#F3F4F6" stroke-width="1"/>
+              <line x1="40" y1="100" x2="380" y2="100" stroke="#F3F4F6" stroke-width="1"/>
+              <line x1="40" y1="140" x2="380" y2="140" stroke="#F3F4F6" stroke-width="1"/>
+              <line x1="40" y1="180" x2="380" y2="180" stroke="#F3F4F6" stroke-width="1"/>
+              <!-- 趋势线 -->
+              <polyline points="60,130 120,110 180,90 240,65 300,50 360,35" fill="none" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="60,130 120,110 180,90 240,65 300,50 360,35" fill="url(#gradient)" stroke="none"/>
+              <defs>
+                <linearGradient id="gradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.2"/>
+                  <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <polygon points="60,130 120,110 180,90 240,65 300,50 360,35 360,180 60,180" fill="url(#gradient)"/>
+              <!-- 数据点 -->
+              <circle cx="60" cy="130" r="4" fill="#4F46E5"/>
+              <circle cx="120" cy="110" r="4" fill="#4F46E5"/>
+              <circle cx="180" cy="90" r="4" fill="#4F46E5"/>
+              <circle cx="240" cy="65" r="4" fill="#4F46E5"/>
+              <circle cx="300" cy="50" r="4" fill="#4F46E5"/>
+              <circle cx="360" cy="35" r="4" fill="#4F46E5"/>
+              <!-- Y轴标签 -->
+              <text x="30" y="24" text-anchor="end" fill="#9CA3AF" font-size="10">100</text>
+              <text x="30" y="64" text-anchor="end" fill="#9CA3AF" font-size="10">80</text>
+              <text x="30" y="104" text-anchor="end" fill="#9CA3AF" font-size="10">60</text>
+              <text x="30" y="144" text-anchor="end" fill="#9CA3AF" font-size="10">40</text>
+              <text x="30" y="184" text-anchor="end" fill="#9CA3AF" font-size="10">20</text>
+              <!-- X轴标签 -->
+              <text x="60" y="196" text-anchor="middle" fill="#9CA3AF" font-size="10">4/1</text>
+              <text x="120" y="196" text-anchor="middle" fill="#9CA3AF" font-size="10">4/7</text>
+              <text x="180" y="196" text-anchor="middle" fill="#9CA3AF" font-size="10">4/14</text>
+              <text x="240" y="196" text-anchor="middle" fill="#9CA3AF" font-size="10">4/21</text>
+              <text x="300" y="196" text-anchor="middle" fill="#9CA3AF" font-size="10">4/24</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 提升建议 -->
+        <div class="grid grid-cols-2 gap-4 mt-6">
+          <div class="bg-white rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-semibold text-gray-900">🎯 下一步提升建议</h3>
+            </div>
+            <div class="space-y-3">
+              <div class="bg-warning-light rounded-xl p-4 flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-medium text-gray-900">专业能力较弱</p>
+                  <p class="text-xs text-gray-600">建议：完成技术面试训练 3 次</p>
+                </div>
+                <button class="px-3 py-1.5 bg-primary text-white text-xs rounded-lg font-medium">开始训练 →</button>
+              </div>
+              <div class="bg-primary-light rounded-xl p-4 flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-medium text-gray-900">抗压能力有提升空间</p>
+                  <p class="text-xs text-gray-600">建议：尝试压力面试模式</p>
+                </div>
+                <button class="px-3 py-1.5 bg-primary text-white text-xs rounded-lg font-medium">开始训练 →</button>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm">
+            <h3 class="font-semibold text-gray-900 mb-3">最近训练记录</h3>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between py-2 border-b border-gray-100">
+                <span class="text-sm text-gray-700">4/24 行为面试</span>
+                <span class="text-sm font-semibold text-primary">85分</span>
+              </div>
+              <div class="flex items-center justify-between py-2 border-b border-gray-100">
+                <span class="text-sm text-gray-700">4/22 技术面试</span>
+                <span class="text-sm font-semibold text-warning">72分</span>
+              </div>
+              <div class="flex items-center justify-between py-2 border-b border-gray-100">
+                <span class="text-sm text-gray-700">4/20 压力面试</span>
+                <span class="text-sm font-semibold text-warning">68分</span>
+              </div>
+              <div class="flex items-center justify-between py-2">
+                <span class="text-sm text-gray-700">4/19 行为面试</span>
+                <span class="text-sm font-semibold text-success">90分</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- 企业端 - 后台首页 (带侧边栏布局) -->
+    <!-- ============================================ -->
+    <div id="e-home" class="page min-h-screen">
+      <!-- 侧边栏 -->
+      <div class="w-60 bg-gray-900 min-h-screen flex flex-col flex-shrink-0 pt-16">
+        <div class="p-6 pb-4">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-sm">面</div>
+            <span class="text-white font-semibold">面吧企业版</span>
+          </div>
+        </div>
+        <nav class="flex-1 px-3">
+          <div onclick="showPage('e-home')" class="sidebar-item active flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer mb-1">
+            <span>🏠</span><span class="text-sm font-medium">首页</span>
+          </div>
+          <div onclick="showPage('e-question')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer text-gray-400 mb-1">
+            <span>📝</span><span class="text-sm font-medium">题库配置</span>
+          </div>
+          <div onclick="showPage('e-candidate')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer text-gray-400 mb-1">
+            <span>👥</span><span class="text-sm font-medium">候选人管理</span>
+          </div>
+          <div onclick="showPage('e-detail')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer text-gray-400 mb-1">
+            <span>📋</span><span class="text-sm font-medium">面试报告</span>
+          </div>
+          <div onclick="showPage('e-stats')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer text-gray-400 mb-1">
+            <span>📈</span><span class="text-sm font-medium">数据统计</span>
+          </div>
+        </nav>
+        <div class="p-4 border-t border-gray-800 flex items-center gap-3">
+          <div class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center text-xs text-gray-300">HR</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm text-gray-300 truncate">HR管理员</p>
+          </div>
+          <span class="text-gray-500 text-sm cursor-pointer">退出</span>
+        </div>
+      </div>
+
+      <!-- 主内容区 -->
+      <div class="flex-1 bg-gray-50 min-h-screen pt-16">
+        <div class="p-8">
+          <h1 class="text-2xl font-bold text-gray-900 mb-1">欢迎回来，XX公司HR</h1>
+          <p class="text-sm text-gray-500 mb-6">今日面试数据一览</p>
+
+          <!-- 数据卡片 -->
+          <div class="grid grid-cols-4 gap-5 mb-8">
+            <div class="bg-white rounded-2xl p-5 shadow-sm">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 bg-warning-light rounded-xl flex items-center justify-center text-xl">⏳</div>
+                <span class="text-sm text-gray-500">待面试</span>
+              </div>
+              <p class="text-2xl font-bold text-gray-900">128</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-sm">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 bg-success-light rounded-xl flex items-center justify-center text-xl">✅</div>
+                <span class="text-sm text-gray-500">已面试</span>
+              </div>
+              <p class="text-2xl font-bold text-gray-900">56</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-sm">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 bg-primary-light rounded-xl flex items-center justify-center text-xl">🎉</div>
+                <span class="text-sm text-gray-500">通过</span>
+              </div>
+              <p class="text-2xl font-bold text-primary">12</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-sm">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-xl">📈</div>
+                <span class="text-sm text-gray-500">本月新增</span>
+              </div>
+              <p class="text-2xl font-bold text-gray-900">89</p>
+            </div>
+          </div>
+
+          <!-- 快捷操作 -->
+          <div class="flex gap-3 mb-8">
+            <button class="px-5 py-2.5 bg-primary text-white rounded-xl text-sm font-medium hover:bg-primary-dark transition shadow-sm">+ 发起新面试</button>
+            <button class="px-5 py-2.5 bg-white text-gray-700 rounded-xl text-sm font-medium hover:bg-gray-50 transition border border-gray-200">导入候选人</button>
+            <button class="px-5 py-2.5 bg-white text-gray-700 rounded-xl text-sm font-medium hover:bg-gray-50 transition border border-gray-200">查看题库</button>
+          </div>
+
+          <!-- 最近面试列表 -->
+          <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+            <div class="p-5 border-b border-gray-100">
+              <h3 class="font-semibold text-gray-900">最近面试</h3>
+            </div>
+            <table class="w-full">
+              <thead class="bg-gray-50 text-xs text-gray-500">
+                <tr><th class="text-left py-3 px-5 font-medium">候选人</th><th class="text-left py-3 px-5 font-medium">岗位</th><th class="text-left py-3 px-5 font-medium">状态</th><th class="text-left py-3 px-5 font-medium">分数</th><th class="text-left py-3 px-5 font-medium">操作</th></tr>
+              </thead>
+              <tbody class="text-sm">
+                <tr class="border-t border-gray-100"><td class="py-3 px-5 font-medium text-gray-900">张三</td><td class="py-3 px-5 text-gray-600">产品经理</td><td class="py-3 px-5"><span class="px-2 py-0.5 bg-warning-light text-warning text-xs rounded-full">待面试</span></td><td class="py-3 px-5 text-gray-400">-</td><td class="py-3 px-5"><button class="text-primary text-xs hover:underline">开始</button></td></tr>
+                <tr class="border-t border-gray-100"><td class="py-3 px-5 font-medium text-gray-900">李四</td><td class="py-3 px-5 text-gray-600">Java开发</td><td class="py-3 px-5"><span class="px-2 py-0.5 bg-success-light text-success text-xs rounded-full">已完成</span></td><td class="py-3 px-5 font-semibold text-primary">85</td><td class="py-3 px-5"><button class="text-primary text-xs hover:underline">查看报告</button></td></tr>
+                <tr class="border-t border-gray-100"><td class="py-3 px-5 font-medium text-gray-900">王五</td><td class="py-3 px-5 text-gray-600">运营专员</td><td class="py-3 px-5"><span class="px-2 py-0.5 bg-success-light text-success text-xs rounded-full">已完成</span></td><td class="py-3 px-5 font-semibold text-success">92</td><td class="py-3 px-5"><button class="text-primary text-xs hover:underline">查看报告</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- 企业端 - 题库配置 -->
+    <!-- ============================================ -->
+    <div id="e-question" class="page min-h-screen">
+      <div class="w-60 bg-gray-900 min-h-screen flex flex-col flex-shrink-0 pt-16">
+        <div class="p-6 pb-4"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-sm">面</div><span class="text-white font-semibold">面吧企业版</span></div></div>
+        <nav class="flex-1 px-3">
+          <div onclick="showPage('e-home')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer text-gray-400 mb-1"><span>🏠</span><span class="text-sm font-medium">首页</span></div>
+          <div onclick="showPage('e-question')" class="sidebar-item active flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer mb-1"><span>📝</span><span class="text-sm font-medium">题库配置</span></div>
+          <div onclick="showPage('e-candidate')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer text-gray-400 mb-1"><span>👥</span><span class="text-sm font-medium">候选人管理</span></div>
+          <div onclick="showPage('e-detail')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer text-gray-400 mb-1"><span>📋</span><span class="text-sm font-medium">面试报告</span></div>
+          <div onclick="showPage('e-stats')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer text-gray-400 mb-1"><span>📈</span><span class="text-sm font-medium">数据统计</span></div>
+        </nav>
+      </div>
+      <div class="flex-1 bg-gray-50 min-h-screen pt-16">
+        <div class="p-8">
+          <div class="flex items-center justify-between mb-6">
+            <h1 class="text-2xl font-bold text-gray-900">面试题目配置</h1>
+            <button class="px-4 py-2 bg-primary text-white rounded-xl text-sm font-medium">+ 新建题库</button>
+          </div>
+          <!-- 筛选 -->
+          <div class="flex gap-3 mb-5">
+            <select class="h-10 bg-white border border-gray-200 rounded-xl px-3 text-sm"><option>全部岗位</option><option>产品经理</option><option>Java开发</option></select>
+            <input type="text" placeholder="搜索题目" class="h-10 bg-white border border-gray-200 rounded-xl px-4 text-sm flex-1 max-w-xs">
+          </div>
+          <!-- AI生成 -->
+          <div class="bg-gradient-to-r from-primary-light to-purple-50 rounded-2xl p-5 mb-5 flex items-center gap-4">
+            <span class="text-3xl">🤖</span>
+            <div class="flex-1">
+              <h3 class="font-semibold text-gray-900">AI生成题目</h3>
+              <p class="text-sm text-gray-500">输入岗位描述，AI自动生成面试题目</p>
+            </div>
+            <input type="text" placeholder="输入岗位描述..." class="h-10 bg-white border border-gray-200 rounded-xl px-4 text-sm flex-1 max-w-sm">
+            <button class="px-4 py-2 bg-primary text-white rounded-xl text-sm font-medium">AI生成</button>
+          </div>
+          <!-- 题目表格 -->
+          <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+            <table class="w-full">
+              <thead class="bg-gray-50 text-xs text-gray-500"><tr><th class="text-left py-3 px-5 font-medium">题目内容</th><th class="text-left py-3 px-5 font-medium">类型</th><th class="text-left py-3 px-5 font-medium">岗位</th><th class="text-left py-3 px-5 font-medium">使用次数</th><th class="text-left py-3 px-5 font-medium">操作</th></tr></thead>
+              <tbody class="text-sm">
+                <tr class="border-t border-gray-100"><td class="py-3 px-5 text-gray-900 max-w-xs truncate">请描述一次你在团队中遇到冲突的经历...</td><td class="py-3 px-5"><span class="px-2 py-0.5 bg-primary-light text-primary text-xs rounded-full">行为</span></td><td class="py-3 px-5 text-gray-600">产品经理</td><td class="py-3 px-5 text-gray-600">234</td><td class="py-3 px-5 flex gap-2"><button class="text-primary text-xs hover:underline">编辑</button><button class="text-red-500 text-xs hover:underline">删除</button></td></tr>
+                <tr class="border-t border-gray-100"><td class="py-3 px-5 text-gray-900 max-w-xs truncate">如何设计一个用户增长策略？</td><td class="py-3 px-5"><span class="px-2 py-0.5 bg-warning-light text-warning text-xs rounded-full">技术</span></td><td class="py-3 px-5 text-gray-600">产品经理</td><td class="py-3 px-5 text-gray-600">189</td><td class="py-3 px-5 flex gap-2"><button class="text-primary text-xs hover:underline">编辑</button><button class="text-red-500 text-xs hover:underline">删除</button></td></tr>
+                <tr class="border-t border-gray-100"><td class="py-3 px-5 text-gray-900 max-w-xs truncate">请解释HashMap的底层实现原理</td><td class="py-3 px-5"><span class="px-2 py-0.5 bg-warning-light text-warning text-xs rounded-full">技术</span></td><td class="py-3 px-5 text-gray-600">Java开发</td><td class="py-3 px-5 text-gray-600">567</td><td class="py-3 px-5 flex gap-2"><button class="text-primary text-xs hover:underline">编辑</button><button class="text-red-500 text-xs hover:underline">删除</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- 企业端 - 候选人列表 -->
+    <!-- ============================================ -->
+    <div id="e-candidate" class="page min-h-screen">
+      <div class="w-60 bg-gray-900 min-h-screen flex flex-col flex-shrink-0 pt-16">
+        <div class="p-6 pb-4"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-sm">面</div><span class="text-white font-semibold">面吧企业版</span></div></div>
+        <nav class="flex-1 px-3">
+          <div onclick="showPage('e-home')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer text-gray-400 mb-1"><span>🏠</span><span class="text-sm font-medium">首页</span></div>
+          <div onclick="showPage('e-question')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer text-gray-400 mb-1"><span>📝</span><span class="text-sm font-medium">题库配置</span></div>
+          <div onclick="showPage('e-candidate')" class="sidebar-item active flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer mb-1"><span>👥</span><span class="text-sm font-medium">候选人管理</span></div>
+          <div onclick="showPage('e-detail')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer text-gray-400 mb-1"><span>📋</span><span class="text-sm font-medium">面试报告</span></div>
+          <div onclick="showPage('e-stats')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer text-gray-400 mb-1"><span>📈</span><span class="text-sm font-medium">数据统计</span></div>
+        </nav>
+      </div>
+      <div class="flex-1 bg-gray-50 min-h-screen pt-16">
+        <div class="p-8">
+          <div class="flex items-center justify-between mb-6">
+            <h1 class="text-2xl font-bold text-gray-900">候选人管理</h1>
+            <div class="flex gap-2">
+              <button class="px-4 py-2 bg-white text-gray-700 rounded-xl text-sm font-medium border border-gray-200">导入候选人</button>
+              <button class="px-4 py-2 bg-primary text-white rounded-xl text-sm font-medium">批量发送面试邀请</button>
+            </div>
+          </div>
+          <!-- 筛选 -->
+          <div class="flex gap-3 mb-5 flex-wrap">
+            <input type="text" placeholder="搜索候选人姓名/手机号" class="h-10 bg-white border border-gray-200 rounded-xl px-4 text-sm flex-1 max-w-xs">
+            <div class="flex gap-1 bg-gray-200 rounded-lg p-0.5">
+              <button class="px-3 py-1.5 text-xs rounded-md bg-white shadow-sm font-medium text-gray-900">全部</button>
+              <button class="px-3 py-1.5 text-xs rounded-md text-gray-500">待面试</button>
+              <button class="px-3 py-1.5 text-xs rounded-md text-gray-500">已通过</button>
+              <button class="px-3 py-1.5 text-xs rounded-md text-gray-500">未通过</button>
+            </div>
+            <select class="h-10 bg-white border border-gray-200 rounded-xl px-3 text-sm"><option>全部岗位</option><option>产品经理</option><option>Java开发</option></select>
+          </div>
+          <!-- 候选人表格 -->
+          <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+            <table class="w-full">
+              <thead class="bg-gray-50 text-xs text-gray-500"><tr><th class="text-left py-3 px-5 font-medium w-8"><input type="checkbox"></th><th class="text-left py-3 px-5 font-medium">候选人</th><th class="text-left py-3 px-5 font-medium">岗位</th><th class="text-left py-3 px-5 font-medium">状态</th><th class="text-left py-3 px-5 font-medium">面试分数</th><th class="text-left py-3 px-5 font-medium">提交时间</th><th class="text-left py-3 px-5 font-medium">操作</th></tr></thead>
+              <tbody class="text-sm">
+                <tr class="border-t border-gray-100"><td class="py-3 px-5"><input type="checkbox"></td><td class="py-3 px-5"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-primary-light rounded-full flex items-center justify-center text-xs text-primary font-bold">张</div><div><p class="font-medium text-gray-900">张三</p><p class="text-xs text-gray-500">138****1234</p></div></div></td><td class="py-3 px-5 text-gray-600">产品经理</td><td class="py-3 px-5"><span class="px-2 py-0.5 bg-warning-light text-warning text-xs rounded-full">待面试</span></td><td class="py-3 px-5 text-gray-400">-</td><td class="py-3 px-5 text-gray-500">2026-04-24</td><td class="py-3 px-5 flex gap-2"><button class="text-primary text-xs hover:underline">发面试</button><button class="text-gray-400 text-xs hover:underline">删除</button></td></tr>
+                <tr class="border-t border-gray-100"><td class="py-3 px-5"><input type="checkbox"></td><td class="py-3 px-5"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-success-light rounded-full flex items-center justify-center text-xs text-success font-bold">李</div><div><p class="font-medium text-gray-900">李四</p><p class="text-xs text-gray-500">139****5678</p></div></div></td><td class="py-3 px-5 text-gray-600">Java开发</td><td class="py-3 px-5"><span class="px-2 py-0.5 bg-success-light text-success text-xs rounded-full">已通过</span></td><td class="py-3 px-5 font-semibold text-primary">85</td><td class="py-3 px-5 text-gray-500">2026-04-23</td><td class="py-3 px-5 flex gap-2"><button class="text-primary text-xs hover:underline">查看详情</button></td></tr>
+                <tr class="border-t border-gray-100"><td class="py-3 px-5"><input type="checkbox"></td><td class="py-3 px-5"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-error-light rounded-full flex items-center justify-center text-xs text-error font-bold">王</div><div><p class="font-medium text-gray-900">王五</p><p class="text-xs text-gray-500">137****9012</p></div></div></td><td class="py-3 px-5 text-gray-600">运营专员</td><td class="py-3 px-5"><span class="px-2 py-0.5 bg-error-light text-error text-xs rounded-full">未通过</span></td><td class="py-3 px-5 font-semibold text-error">42</td><td class="py-3 px-5 text-gray-500">2026-04-22</td><td class="py-3 px-5 flex gap-2"><button class="text-primary text-xs hover:underline">查看详情</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- 企业端 - 面试报告详情 -->
+    <!-- ============================================ -->
+    <div id="e-detail" class="page min-h-screen">
+      <div class="w-60 bg-gray-900 min-h-screen flex flex-col flex-shrink-0 pt-16">
+        <div class="p-6 pb-4"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-sm">面</div><span class="text-white font-semibold">面吧企业版</span></div></div>
+        <nav class="flex-1 px-3">
+          <div onclick="showPage('e-home')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer text-gray-400 mb-1"><span>🏠</span><span class="text-sm font-medium">首页</span></div>
+          <div onclick="showPage('e-question')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer text-gray-400 mb-1"><span>📝</span><span class="text-sm font-medium">题库配置</span></div>
+          <div onclick="showPage('e-candidate')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer text-gray-400 mb-1"><span>👥</span><span class="text-sm font-medium">候选人管理</span></div>
+          <div onclick="showPage('e-detail')" class="sidebar-item active flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer mb-1"><span>📋</span><span class="text-sm font-medium">面试报告</span></div>
+          <div onclick="showPage('e-stats')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer text-gray-400 mb-1"><span>📈</span><span class="text-sm font-medium">数据统计</span></div>
+        </nav>
+      </div>
+      <div class="flex-1 bg-gray-50 min-h-screen pt-16">
+        <div class="p-8">
+          <h1 class="text-2xl font-bold text-gray-900 mb-6">面试报告详情</h1>
+
+          <!-- 候选人信息 -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm mb-6 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 bg-primary-light rounded-full flex items-center justify-center text-xl text-primary font-bold">李</div>
+              <div>
+                <h2 class="font-bold text-gray-900 text-lg">李四</h2>
+                <p class="text-sm text-gray-500">139****5678 · lisi@email.com</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <span class="px-3 py-1 bg-success-light text-success text-sm rounded-full font-medium">已通过</span>
+              <span class="text-sm text-gray-500">面试时间：2026-04-23</span>
+              <span class="text-sm text-gray-500">应聘：Java开发</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-6">
+            <!-- 综合评分 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm text-center">
+              <svg class="w-36 h-36 mx-auto" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#E5E7EB" stroke-width="8"/>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#4F46E5" stroke-width="8" stroke-dasharray="267 314" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+              </svg>
+              <p class="text-4xl font-bold text-gray-900 -mt-24">85</p>
+              <p class="text-sm text-gray-500 mt-20">综合评分</p>
+              <p class="text-xs text-primary mt-1 font-medium">良好 · 超过78%候选人</p>
+            </div>
+            <!-- 多维度评分 -->
+            <div class="col-span-2 bg-white rounded-2xl p-6 shadow-sm">
+              <h3 class="font-semibold text-gray-900 mb-4">多维度评分</h3>
+              <div class="grid grid-cols-2 gap-x-6 gap-y-3">
+                <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700">专业能力</span><span class="font-semibold text-primary">88</span></div><div class="h-2 bg-gray-200 rounded-full"><div class="h-2 bg-primary rounded-full" style="width:88%"></div></div></div>
+                <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700">表达清晰</span><span class="font-semibold text-primary">82</span></div><div class="h-2 bg-gray-200 rounded-full"><div class="h-2 bg-primary rounded-full" style="width:82%"></div></div></div>
+                <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700">逻辑思维</span><span class="font-semibold text-success">90</span></div><div class="h-2 bg-gray-200 rounded-full"><div class="h-2 bg-success rounded-full" style="width:90%"></div></div></div>
+                <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700">情绪稳定</span><span class="font-semibold text-primary">85</span></div><div class="h-2 bg-gray-200 rounded-full"><div class="h-2 bg-primary rounded-full" style="width:85%"></div></div></div>
+                <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700">抗压能力</span><span class="font-semibold text-warning">75</span></div><div class="h-2 bg-gray-200 rounded-full"><div class="h-2 bg-warning rounded-full" style="width:75%"></div></div></div>
+                <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700">诚信度</span><span class="font-semibold text-success">95</span></div><div class="h-2 bg-gray-200 rounded-full"><div class="h-2 bg-success rounded-full" style="width:95%"></div></div></div>
+                <div class="col-span-2"><div class="flex justify-between text-sm mb-1"><span class="text-gray-700">综合匹配</span><span class="font-semibold text-primary">83</span></div><div class="h-2 bg-gray-200 rounded-full"><div class="h-2 bg-primary rounded-full" style="width:83%"></div></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI综合评价 -->
+          <div class="grid grid-cols-2 gap-6 mt-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm">
+              <h3 class="font-semibold text-gray-900 mb-3">✅ 优势</h3>
+              <ul class="space-y-2 text-sm text-gray-700">
+                <li>• 逻辑思维清晰，回答结构化程度高</li>
+                <li>• 专业技术基础扎实，代码实现能力强</li>
+                <li>• 诚信度高，无作弊嫌疑</li>
+              </ul>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-sm">
+              <h3 class="font-semibold text-gray-900 mb-3">⚠️ 待提升</h3>
+              <ul class="space-y-2 text-sm text-gray-700">
+                <li>• 抗压能力稍弱，面对追问时略有紧张</li>
+                <li>• 项目经验描述不够具体，建议补充量化数据</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 底部操作 -->
+          <div class="flex gap-3 mt-6">
+            <button class="px-5 py-2.5 bg-success text-white rounded-xl text-sm font-medium">通过</button>
+            <button class="px-5 py-2.5 bg-error text-white rounded-xl text-sm font-medium">不通过</button>
+            <button class="px-5 py-2.5 bg-white text-gray-700 rounded-xl text-sm font-medium border border-gray-200">加入人才库</button>
+            <button class="px-5 py-2.5 bg-white text-gray-700 rounded-xl text-sm font-medium border border-gray-200">导出报告</button>
+            <button class="px-5 py-2.5 bg-white text-gray-700 rounded-xl text-sm font-medium border border-gray-200">返回列表</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- 企业端 - 数据统计 -->
+    <!-- ============================================ -->
+    <div id="e-stats" class="page min-h-screen">
+      <div class="w-60 bg-gray-900 min-h-screen flex flex-col flex-shrink-0 pt-16">
+        <div class="p-6 pb-4"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-sm">面</div><span class="text-white font-semibold">面吧企业版</span></div></div>
+        <nav class="flex-1 px-3">
+          <div onclick="showPage('e-home')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer text-gray-400 mb-1"><span>🏠</span><span class="text-sm font-medium">首页</span></div>
+          <div onclick="showPage('e-question')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer text-gray-400 mb-1"><span>📝</span><span class="text-sm font-medium">题库配置</span></div>
+          <div onclick="showPage('e-candidate')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer text-gray-400 mb-1"><span>👥</span><span class="text-sm font-medium">候选人管理</span></div>
+          <div onclick="showPage('e-detail')" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer text-gray-400 mb-1"><span>📋</span><span class="text-sm font-medium">面试报告</span></div>
+          <div onclick="showPage('e-stats')" class="sidebar-item active flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer mb-1"><span>📈</span><span class="text-sm font-medium">数据统计</span></div>
+        </nav>
+      </div>
+      <div class="flex-1 bg-gray-50 min-h-screen pt-16">
+        <div class="p-8">
+          <div class="flex items-center justify-between mb-6">
+            <h1 class="text-2xl font-bold text-gray-900">数据统计</h1>
+            <div class="flex gap-1 bg-gray-200 rounded-lg p-0.5">
+              <button class="px-3 py-1.5 text-xs rounded-md text-gray-500">今日</button>
+              <button class="px-3 py-1.5 text-xs rounded-md bg-white shadow-sm font-medium text-gray-900">本周</button>
+              <button class="px-3 py-1.5 text-xs rounded-md text-gray-500">本月</button>
+              <button class="px-3 py-1.5 text-xs rounded-md text-gray-500">本季度</button>
+              <button class="px-3 py-1.5 text-xs rounded-md text-gray-500">自定义</button>
+            </div>
+          </div>
+
+          <!-- 核心指标 -->
+          <div class="grid grid-cols-4 gap-5 mb-8">
+            <div class="bg-white rounded-2xl p-5 shadow-sm"><p class="text-sm text-gray-500 mb-1">面试总数</p><p class="text-2xl font-bold text-gray-900">1,234</p><p class="text-xs text-success mt-1">↑ 15%</p></div>
+            <div class="bg-white rounded-2xl p-5 shadow-sm"><p class="text-sm text-gray-500 mb-1">平均分数</p><p class="text-2xl font-bold text-gray-900">76.8</p><p class="text-xs text-success mt-1">↑ 3.2</p></div>
+            <div class="bg-white rounded-2xl p-5 shadow-sm"><p class="text-sm text-gray-500 mb-1">通过率</p><p class="text-2xl font-bold text-primary">32%</p><p class="text-xs text-success mt-1">↑ 5%</p></div>
+            <div class="bg-white rounded-2xl p-5 shadow-sm"><p class="text-sm text-gray-500 mb-1">人均时长</p><p class="text-2xl font-bold text-gray-900">18分钟</p><p class="text-xs text-gray-500 mt-1">↓ 2分钟</p></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-6 mb-6">
+            <!-- 趋势图 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm">
+              <h3 class="font-semibold text-gray-900 mb-4">面试数量趋势</h3>
+              <svg viewBox="0 0 400 180" class="w-full">
+                <line x1="40" y1="20" x2="380" y2="20" stroke="#F3F4F6" stroke-width="1"/>
+                <line x1="40" y1="60" x2="380" y2="60" stroke="#F3F4F6" stroke-width="1"/>
+                <line x1="40" y1="100" x2="380" y2="100" stroke="#F3F4F6" stroke-width="1"/>
+                <line x1="40" y1="140" x2="380" y2="140" stroke="#F3F4F6" stroke-width="1"/>
+                <polyline points="60,120 120,100 180,80 240,60 300,40 360,30" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="60,130 120,120 180,110 240,100 300,90 360,85" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 3"/>
+                <circle cx="360" cy="30" r="3" fill="#4F46E5"/><circle cx="360" cy="85" r="3" fill="#10B981"/>
+                <text x="370" y="34" fill="#4F46E5" font-size="10">面试数</text>
+                <text x="370" y="89" fill="#10B981" font-size="10">通过数</text>
+              </svg>
+            </div>
+            <!-- 分数分布 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm">
+              <h3 class="font-semibold text-gray-900 mb-4">候选人分数分布</h3>
+              <div class="flex items-end gap-4 h-36 px-4">
+                <div class="flex-1 flex flex-col items-center"><div class="w-full bg-red-100 rounded-t-lg" style="height:20%"></div><span class="text-[10px] text-gray-500 mt-1">0-60</span></div>
+                <div class="flex-1 flex flex-col items-center"><div class="w-full bg-warning-light rounded-t-lg" style="height:35%"></div><span class="text-[10px] text-gray-500 mt-1">60-70</span></div>
+                <div class="flex-1 flex flex-col items-center"><div class="w-full bg-primary-light rounded-t-lg" style="height:65%"></div><span class="text-[10px] text-gray-500 mt-1">70-80</span></div>
+                <div class="flex-1 flex flex-col items-center"><div class="w-full bg-primary/20 rounded-t-lg" style="height:85%"></div><span class="text-[10px] text-gray-500 mt-1">80-90</span></div>
+                <div class="flex-1 flex flex-col items-center"><div class="w-full bg-success-light rounded-t-lg" style="height:40%"></div><span class="text-[10px] text-gray-500 mt-1">90-100</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 导出 -->
+          <div class="flex gap-3">
+            <button class="px-5 py-2.5 bg-primary text-white rounded-xl text-sm font-medium">导出Excel报表</button>
+            <button class="px-5 py-2.5 bg-white text-gray-700 rounded-xl text-sm font-medium border border-gray-200">导出PDF报告</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function showPage(pageId) {
+      // 隐藏所有页面
+      document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+      // 显示目标页面
+      const target = document.getElementById(pageId);
+      if (target) target.classList.add('active');
+      // 更新顶部Tab按钮
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.page === pageId) btn.classList.add('active');
+      });
+      // 更新侧边栏
+      document.querySelectorAll('.sidebar-item').forEach(item => {
+        item.classList.remove('active');
+        item.classList.add('text-gray-400');
+      });
+    }
+    // 初始化
+    document.querySelector('.tab-btn[data-page="s-home"]').classList.add('active');
+  </script>
+</body>
+</html>
